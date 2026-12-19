@@ -24,7 +24,11 @@ class TestPinnedResultsRegression(BaseTestGenerator):
         for name in unittest.defaultTestLoader.getTestCaseNames(StoreTestCase)
     ]
 
+    def setUp(self):
+        """The isolated store requires no database connection."""
+
     def runTest(self):
         result = unittest.TestResult()
         StoreTestCase(self.test_name).run(result)
-        self.assertTrue(result.wasSuccessful(), result.failures + result.errors)
+        self.assertTrue(result.wasSuccessful(),
+                        result.failures + result.errors)
